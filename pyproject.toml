@@ -11,14 +11,33 @@ requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Saif Ul Islam" }]
+keywords = ["model-editing", "interpretability", "rome", "knowledge-editing", "nnsight"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 
 dependencies = [
   "torch>=2.4",
   "nnsight>=0.8,<0.9",
+  # Imported directly by `local`, for the local backend's own loader. It
+  # arrived transitively through nnsight and so was never declared, which made
+  # a working install depend on another package's requirements.
+  "transformers>=4.40",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
 
 [project.urls]
 Source = "https://github.com/Rubix982/edit-reach"
+Changelog = "https://github.com/Rubix982/edit-reach/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Rubix982/edit-reach/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

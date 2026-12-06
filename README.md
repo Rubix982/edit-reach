@@ -31,8 +31,17 @@ Open `CARD.md`. One card is open at a time and it is the only thing being worked
 
 ```bash
 source .venv/bin/activate
-pip install -r requirements.txt   # pins copied from edit-slice
-pip install -e .
+pip install -e ".[dev]"     # the package and its tests
+pytest
+```
+
+That resolves `torch`, `nnsight` and `transformers` itself. `requirements.txt` is
+a different thing and you probably do not want it: it is the pinned freeze of the
+environment the recorded numbers were measured in, down to the patch version, and
+it is there so a result can be reproduced rather than merely re-run.
+
+```bash
+pip install -r requirements.txt   # only to reproduce a recorded number
 ```
 
 ## What it gives you
