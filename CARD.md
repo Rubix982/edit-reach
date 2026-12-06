@@ -10,8 +10,13 @@ Promotion to the ten-lens Design Protocol happens only when field 4 names a load
 
 ## C-013 · Is longest-wins the defect the clause fix uncovered, and does replacing it make the split quotable?
 
-**Status:** open
+**Status:** closed
 **Opened:** 2026-12-06
+**Closed:** 2026-12-06 — **branch 1.** Longest-wins was the defect. On 39 prompts where the two rules disagree, labelled independently twice with 36 of 39 agreement, the restricted pick is right **89.6%** against longest-wins' **1.9%** (model pass 97.3% against 2.5%), a gap of **+87.7 points with a cluster-bootstrap 95% interval of [+68.6, +99.9]** that excludes zero. The committed prediction held: restriction takes **16 of the 18** `ALIAS -> STRICT` items against a threshold of 12. Over the corpus the strict rate moves **+3.3 / +21.5 / +15.4** points on `recent` / `random` / `popular` while the named-or-varied rate moves **−0.02 / +0.35 / −0.25**, so [F-20] extends to a third rule rather than breaking: the split is rule-dependent and the union is not.
+
+**The restriction is not free, and both numbers get reported.** Entry coverage falls **0.1 / 4.9 / 2.3** points — one entry on `recent`, 94 on `random`, 20 on `popular`. `random` is over the three-point tripwire [C-012] set for exactly this, so the trade is coverage against a canonical pick that can be defended, and the paper reports the pair rather than choosing one.
+
+**What this does NOT establish.** 89.6% is measured where the two rules disagree, which is 5,359 of 38,092 screened prompts. It says which rule is right there. It is not a corpus-wide precision figure for the restricted rule, and no rate here may be quoted as one.
 
 **C-009 stays parked.** It was parked on 2026-11-22 and this card does not resume it. Recorded because [C-012] was also opened over a parked C-009 and the one-card rule is the rule most easily broken by work that looks like cleanup.
 
