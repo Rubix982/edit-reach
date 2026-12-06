@@ -8,6 +8,45 @@ Promotion to the ten-lens Design Protocol happens only when field 4 names a load
 
 ---
 
+## C-013 · Is longest-wins the defect the clause fix uncovered, and does replacing it make the split quotable?
+
+**Status:** open
+**Opened:** 2026-12-06
+
+**C-009 stays parked.** It was parked on 2026-11-22 and this card does not resume it. Recorded because [C-012] was also opened over a parked C-009 and the one-card rule is the rule most easily broken by work that looks like cleanup.
+
+**1. WHERE WE ARE.**
+Recovery 0.3.0 trims a relative clause out of the recovered subject. Scored on 43 contested prompts, labelled independently twice with 40 of 43 agreement, it does **not** beat the released 0.2.0: 57.3% against 41.6% on the human pass, +15.7 points with a cluster-bootstrap 95% interval of [−25.7, +54.5] that contains zero. The net is a wash because two effects cancel. Trimming wins every cell where it acts alone — `ALIAS -> STRICT` and all seven `ALIAS -> CLEAN`. It loses `STRICT -> ALIAS` 14 to 4, and **all eighteen items in that cell have one mechanism: a different candidate won the length contest.** Removing the clause does not shorten the winner, it deletes the winner, and `subject_label`'s longest-wins then takes whatever genuinely longer name the entry carries — `Milana Vayntrub` becomes `Milana Aleksandrovna Vayntrub`, `West Bengal` becomes `Paschimbanga`, `Hulk` becomes `Robert Bruce Banner`. The probe names the short form, so the verdict is ALIAS: right by the screen's definition and useless to a reader. So the fix is not what is wrong; it stopped masking longest-wins, which has chosen the canonical subject since 0.1.x.
+
+**2. WHAT WE ARE DOING.**
+Draw and hand-label the prompts on which recovery 0.3.0 and a rule that keeps the trimming but takes the canonical pick only from the five non-aliasing test types disagree, and report which is right per subset and per transition cell. `validation/sample_pairs.py --pair` already does this; it takes a third entry.
+
+**3. WHY.**
+We do not know whether longest-wins is the defect or merely the visible half of it. [T-019] measured a restricted pick beating the released one 87.7% to 10.3%, but that was against the *untrimmed* rule, so it cannot say whether restriction still pays once the clause is gone — the two changes may be fixing the same items twice. If it does pay, one rule makes three unquotable rate sets into one quotable one. If it does not, the canonical pick is not repairable by restriction and the screen's RippleEdits split stays unreportable whatever we ship.
+
+**4. WHAT IS AFFECTED.** *(written before the work)*
+`editscreen`'s unreleased 0.2.0a5 and whether it can carry a quotable strict rate at all. §5.8's per-subset and per-test-type tables and limitation 14. [F-20] — *the split is rule-dependent and the union is not* — which this would either extend to a third rule or break. The post-fix rates measured at `a16907a` (strict 0.8127 / 0.5489 / 0.5750). **Nothing on MQuAKE moves**: it hands the screen a subject string and has no recovery step. **No rate currently published changes either way** — the published RippleEdits figures are the pre-fix ones and stay so until a rule survives this.
+
+**5. CONCLUSION IF WE DO IT.** *(branches and thresholds, fixed in advance)*
+- **If the restricted-and-trimmed rule wins by more than its interval excludes zero:** longest-wins was the defect, the combination is what 0.2.0a5 ships, and the strict rate becomes quotable for the first time on a corpus that does not hand over a subject.
+- **If the two cannot be separated, as 0.3.0 and 0.2.0 could not:** restriction does not add to trimming, the two were fixing the same items, and a5 ships trimming alone with the split stated as unquotable.
+- **If the restricted rule loses:** the canonical pick is not repairable by restricting the pool, [F-20] breaks, and the screen reports the union only on RippleEdits — which is the honest instrument and a smaller claim than the paper currently makes.
+
+**Predictions, committed before the draw is read.** Restricted-and-trimmed wins. The `STRICT -> ALIAS` cell is where it wins, because the long alternative names that beat the trimmed form — full legal names, foreign-language forms, superhero civilian names — are what `Subject_Aliasing` prompts supply and what restricting the pool removes. Point guess: it takes 12 or more of the 18 equivalents of that cell. I expect it to be **indistinguishable** on `ALIAS -> STRICT`, where trimming is already doing the work alone.
+
+**6. CONSEQUENCE OF NOT DOING IT.**
+`editscreen` ships a recovery rule whose split nobody can quote, having now measured twice that it cannot, and the package and the repo go on disagreeing about how a subject is recovered. Three separate measurements — [C-011], [C-012]/[T-019], and this draw — point at the canonical pick, and the fourth thing that trips over it is a reader who is not us.
+
+**Controls, and what could make this wrong.**
+- **The restriction is R1, not R2.** The canonical pick is restricted; every candidate is still passed on as an alias, exactly as [C-012] defined it. R2 discards genuine variants and would make an ALIAS loss look like a win for the wrong reason.
+- **The existing labelled sets cannot score this and are not used.** Every one of them was stratified by some earlier rule's verdicts. This is why the work is a draw and not an edit, which is [T-019]'s rule and the one `14c8af5` was written to obey.
+- **Both passes again, and the model pass sealed before the human one.** The 93.0% agreement on this draw is the only reason its negative result is worth anything.
+- **The draw shows neither recovered string**, for the reason `sample_pairs.py` gives: which of the two strings is the subject's name is the whole question.
+- **Forty-three was not enough last time.** The interval on a 43-item draw spanned 80 points. If this one also contains zero, that is branch 2 only if the point estimate is small; a large point estimate inside a wide interval means the draw was underpowered and the card closes by saying so rather than by choosing.
+- **Cost.** No model, no gradients, one Wikidata resolve for the QIDs. Three passes over three files on disk, and an hour of labelling.
+
+---
+
 ## C-012 · Does the rule that recovers a subject's name decide any rate the paper publishes?
 
 **Status:** closed
