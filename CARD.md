@@ -34,6 +34,8 @@ We do not know whether longest-wins is the defect or merely the visible half of 
 
 **Predictions, committed before the draw is read.** Restricted-and-trimmed wins. The `STRICT -> ALIAS` cell is where it wins, because the long alternative names that beat the trimmed form — full legal names, foreign-language forms, superhero civilian names — are what `Subject_Aliasing` prompts supply and what restricting the pool removes. Point guess: it takes 12 or more of the 18 equivalents of that cell. I expect it to be **indistinguishable** on `ALIAS -> STRICT`, where trimming is already doing the work alone.
 
+**Prediction, cell name corrected before any label was written.** The prediction above says the win lands in `STRICT -> ALIAS`, which is that cell's name **in the recovery draw**, where 0.2.0 was STRICT and 0.3.0 demoted it. In this draw the columns are longest-wins then restricted, so the same items — the ones where longest-wins reaches for a long alternative name and the probe carries the short one — are labelled **`ALIAS -> STRICT`**. The substance is unchanged and the threshold is unchanged: restriction rescues those items, 12 or more of the 18. Corrected at the draw, before the model pass was written and before anything was scored; the sealed prediction is the substance, not the label I gave it.
+
 **6. CONSEQUENCE OF NOT DOING IT.**
 `editscreen` ships a recovery rule whose split nobody can quote, having now measured twice that it cannot, and the package and the repo go on disagreeing about how a subject is recovered. Three separate measurements — [C-011], [C-012]/[T-019], and this draw — point at the canonical pick, and the fourth thing that trips over it is a reader who is not us.
 
