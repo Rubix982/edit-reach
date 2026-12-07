@@ -60,3 +60,60 @@ The two intervals are disjoint, so the comparison **resolves** — the route by 
 - **Ours, not theirs.** The task, data, splits and metric are MIB's; the interchange intervention is this project's nnsight implementation. The reproduction control above is what that distinction rests on.
 - **Batch size is part of the configuration.** These runs used batch 120; the card's recorded keep rates were measured at batch 48 and differ by one to two pairs per cell (`base_ok` 237 here against 238 there on `attribute`). Per-example verdicts are not reproducible across batch sizes, as the card records; the aggregate is the quantity.
 - NDIF returned 502 at layer 13 of the first cell and the run was resumed, so that cell's layers 0–12 and 13–31 were scored in separate sessions with the device unpinned across them. The other two cells each ran in one session.
+
+---
+
+# Country · the second of Table 3g's three rows, run 2026-12-08
+
+*Same code, same configuration, `--target Country`. Three counterfactual kinds, Llama-3.1-8B over NDIF, 32 layers each, batch 120, 6 generated tokens, seed 0. n after MIB's two filters: 145 / 168 / 188, total **501**. `results/C-009-sweep-Country-{prompt_template,attribute,wikipedia}.json`, pooled in `results/C-009-sweep-Country-combined.json`.*
+
+## The reproduction control does not pass on this row
+
+| | mean across layers | best layer |
+| --- | ---: | ---: |
+| MIB Table 3g, Full Vector, Country | 47.0 | 53.0 |
+| this reimplementation | **53.6** | **64.2** |
+
+**+6.6 and +11.2 points.** On Continent the same comparison read +2.3 and −0.6. So the implementation tracks Table 3g on one row and overshoots it on the next, and the overshoot at the best layer is larger than the 5-point threshold [C-009]'s branches turn on.
+
+This is the mismatch [T-018] named as a stopping condition — *"an implementation that cannot reproduce a published baseline cannot be trusted to rank layers"* — arriving one row late. What it does **not** do is retract the Continent measurement, which is a different attribute with its own published target and its own agreement. What it does is withdraw the general form of the claim: **this implementation is demonstrated to reproduce Table 3g for Continent, and is demonstrated not to for Country.** Which of the two is the anomaly is not established here, and nothing in these files can establish it.
+
+## Country has a peak, and Continent's central sentence does not survive it
+
+Each cell's unintervened accuracy, the arm that patches nothing: **50.34 / 50.60 / 52.13**, mean **51.02**.
+
+| layers | IIA (mean of three kinds) | against doing nothing |
+| --- | ---: | ---: |
+| L0 | 28.61 | −22.4 |
+| L1–L13 | 54.95 – 60.82 | +3.9 to +9.8 |
+| **L14** | **64.22** | **+13.2** |
+| L15 | 61.98 | +11.0 |
+| L16 | 53.45 | +2.4 |
+| L17–L31 | 49.38 – 51.20 | −1.6 to +0.2 |
+
+**Seventeen of thirty-two layers beat not intervening, and L14 is the peak in all three counterfactual kinds separately** — +15.5, +12.4 and +11.7 points, which is **26, 18 and 22 examples**. Three independent cells agreeing on one layer index is not two examples of noise.
+
+The Continent section above reads *"the profile is not a map of where the attribute lives, it is a map of how much damage the intervention does"*, and *"its ceiling is inaction plus two examples."* **Both sentences are about Continent and neither holds for Country.** Here the intervention beats inaction by between eighteen and twenty-six examples per cell at a layer the three cells pick out independently, which is what a profile with a readable shape looks like.
+
+So the corrected statement is narrower than the one it replaces: on Continent, Full Vector's ceiling is inaction plus two examples; on Country it is inaction plus roughly twenty-two examples, at L14. Whether the difference is in the attribute, in the denominators, or in this implementation is exactly what the failed reproduction above leaves open.
+
+## The branch test on this row
+
+| | IIA | interval |
+| --- | ---: | --- |
+| best layer (L14) | 64.22 | [62.8, 66.1] |
+| layer 5, the edit site | 56.28 | [52.7, 58.9] |
+| **gap, paired within kind** | **+7.9** | **[+5.5, +11.2]** |
+
+The gap exceeds the card's 5-point threshold on the point estimate **and** on the interval, where Continent's cleared it only on the point estimate. So Country reads branch 2 more strongly than Continent did. **This is recorded, not acted on**: [C-009] is closed, and a closed card is not re-decided on a row whose reproduction control failed.
+
+## Limits specific to this row
+
+- **The reproduction control failed here**, so everything below the first table is a reading of this implementation's output and not of MIB's baseline. Reported because it was run and pre-registered, not because it inherits the benchmark's credibility.
+- **n = 501** against Table 3g's 10,000.
+- **The `wikipedia` cell keeps 300 of 300 on the source arm** for the same ported reason as on Continent — the causal model's answer is the empty string and `"" in anything` is True. Kept deliberately for comparability.
+- `attribute` balanced to **168** here against the **169** recorded on the card, which was measured at batch 48. One pair, consistent with the batch-size note above.
+
+# Language · not run
+
+All three Language cells exited non-zero on 2026-12-08 at roughly 01:13 with `httpx.WriteTimeout` from NDIF. `prompt_template` had completed **layers 0–8** before the first timeout and the file holds them; the other two produced nothing. NDIF was still unreachable at the time of writing (`https://ndif.dev/` times out; the same machine reaches other hosts). The runs are resumable, so re-running the three cells when NDIF returns costs layers 9–31 on the first and all 32 on the other two. **Table 3g's target for this row is 47 (57) and it stands unmeasured.**

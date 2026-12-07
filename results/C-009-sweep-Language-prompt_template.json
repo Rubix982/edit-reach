@@ -1,0 +1,119 @@
+{
+ "card": "C-009",
+ "target": "Language",
+ "kind": "prompt_template_counterfactual",
+ "model": "meta-llama/Llama-3.1-8B",
+ "n_layers": 32,
+ "built": 300,
+ "dropped": {
+  "not_an_attribute": 0,
+  "no_counterfactual": 0,
+  "no_gold": 0
+ },
+ "tally": {
+  "n": 300,
+  "base_ok": 238,
+  "source_ok": 245,
+  "both_ok": 189
+ },
+ "balanced": 133,
+ "batch": 120,
+ "tokens": 6,
+ "seed": 0,
+ "limit": 300,
+ "remote": true,
+ "filter_seconds": 94.71882605552673,
+ "edit_layer": 5,
+ "best": {
+  "n": 133,
+  "iia": 0.5338345864661654,
+  "unintervened": 0.5413533834586466,
+  "batch": 120,
+  "tokens": 6,
+  "layer": 3,
+  "seconds": 111.2433409690857
+ },
+ "layers": {
+  "0": {
+   "n": 133,
+   "iia": 0.3007518796992481,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 0,
+   "seconds": 111.22336721420288
+  },
+  "1": {
+   "n": 133,
+   "iia": 0.518796992481203,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 1,
+   "seconds": 116.20731806755066
+  },
+  "2": {
+   "n": 133,
+   "iia": 0.5263157894736842,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 2,
+   "seconds": 134.93569612503052
+  },
+  "3": {
+   "n": 133,
+   "iia": 0.5338345864661654,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 3,
+   "seconds": 111.2433409690857
+  },
+  "4": {
+   "n": 133,
+   "iia": 0.518796992481203,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 4,
+   "seconds": 110.73139810562134
+  },
+  "5": {
+   "n": 133,
+   "iia": 0.518796992481203,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 5,
+   "seconds": 110.96828007698059
+  },
+  "6": {
+   "n": 133,
+   "iia": 0.518796992481203,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 6,
+   "seconds": 112.43667912483215
+  },
+  "7": {
+   "n": 133,
+   "iia": 0.5112781954887218,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 7,
+   "seconds": 113.47596001625061
+  },
+  "8": {
+   "n": 133,
+   "iia": 0.5263157894736842,
+   "unintervened": 0.5413533834586466,
+   "batch": 120,
+   "tokens": 6,
+   "layer": 8,
+   "seconds": 122.52587294578552
+  }
+ }
+}

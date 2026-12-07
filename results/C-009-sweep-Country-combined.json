@@ -1,0 +1,553 @@
+{
+ "card": "C-009",
+ "target": "Country",
+ "model": "meta-llama/Llama-3.1-8B",
+ "kinds": {
+  "attribute_counterfactual": {
+   "balanced": 168,
+   "tally": {
+    "n": 300,
+    "base_ok": 237,
+    "source_ok": 251,
+    "both_ok": 200
+   },
+   "batch": 120,
+   "seed": 0,
+   "layers_scored": 32
+  },
+  "prompt_template_counterfactual": {
+   "balanced": 145,
+   "tally": {
+    "n": 300,
+    "base_ok": 238,
+    "source_ok": 245,
+    "both_ok": 189
+   },
+   "batch": 120,
+   "seed": 0,
+   "layers_scored": 32
+  },
+  "wikipedia_counterfactual": {
+   "balanced": 188,
+   "tally": {
+    "n": 300,
+    "base_ok": 239,
+    "source_ok": 300,
+    "both_ok": 239
+   },
+   "batch": 120,
+   "seed": 0,
+   "layers_scored": 32
+  }
+ },
+ "layers_pooled": 32,
+ "mean_across_layers": 0.5359492366278866,
+ "best_layer": 14,
+ "best_iia": 0.6421994549837543,
+ "best_ci": [
+  0.6275862068965518,
+  0.6607142857142857
+ ],
+ "layers_beating_no_op": 17,
+ "bootstrap": {
+  "over": "counterfactual kinds",
+  "clusters": 3,
+  "draws": 20000,
+  "seed": 0,
+  "note": "three clusters admit ten distinct resamples"
+ },
+ "edit_layer_iia": 0.5627650840233379,
+ "edit_layer_ci": [
+  0.526595744680851,
+  0.5892857142857143
+ ],
+ "gap_points": 7.943437096041646,
+ "gap_ci": [
+  5.517241379310345,
+  11.170212765957455
+ ],
+ "intervals_overlap": false,
+ "branch_by_point_estimate": 2,
+ "rows": [
+  {
+   "layer": 0,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.30357142857142855,
+    "prompt_template_counterfactual": 0.2620689655172414,
+    "wikipedia_counterfactual": 0.2925531914893617
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.28606452852601055,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 1,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5654761904761905,
+    "prompt_template_counterfactual": 0.5655172413793104,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5507566758667273,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 2,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5654761904761905,
+    "prompt_template_counterfactual": 0.5724137931034483,
+    "wikipedia_counterfactual": 0.5106382978723404
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5495094271506598,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 3,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5833333333333334,
+    "prompt_template_counterfactual": 0.5793103448275863,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5613067579685335,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 4,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5833333333333334,
+    "prompt_template_counterfactual": 0.5724137931034483,
+    "wikipedia_counterfactual": 0.526595744680851
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5607809570392109,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 5,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5892857142857143,
+    "prompt_template_counterfactual": 0.5724137931034483,
+    "wikipedia_counterfactual": 0.526595744680851
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5627650840233379,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 6,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5892857142857143,
+    "prompt_template_counterfactual": 0.5862068965517241,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.565589735527373,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 7,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5952380952380952,
+    "prompt_template_counterfactual": 0.5862068965517241,
+    "wikipedia_counterfactual": 0.5372340425531915
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5728930114476704,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 8,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5952380952380952,
+    "prompt_template_counterfactual": 0.593103448275862,
+    "wikipedia_counterfactual": 0.5531914893617021
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5805110109585532,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 9,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.6011904761904762,
+    "prompt_template_counterfactual": 0.593103448275862,
+    "wikipedia_counterfactual": 0.5904255319148937
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5949064854604106,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 10,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.6011904761904762,
+    "prompt_template_counterfactual": 0.5862068965517241,
+    "wikipedia_counterfactual": 0.6170212765957447
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.6014728831126482,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 11,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5952380952380952,
+    "prompt_template_counterfactual": 0.5862068965517241,
+    "wikipedia_counterfactual": 0.6063829787234043
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5959426568377412,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 12,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.6190476190476191,
+    "prompt_template_counterfactual": 0.5862068965517241,
+    "wikipedia_counterfactual": 0.6063829787234043
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.6038791647742491,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 13,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.625,
+    "prompt_template_counterfactual": 0.593103448275862,
+    "wikipedia_counterfactual": 0.6063829787234043
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.6081621423330889,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 14,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.6607142857142857,
+    "prompt_template_counterfactual": 0.6275862068965518,
+    "wikipedia_counterfactual": 0.6382978723404256
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.6421994549837543,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 15,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.6428571428571429,
+    "prompt_template_counterfactual": 0.6206896551724138,
+    "wikipedia_counterfactual": 0.5957446808510638
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.6197638262935402,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 16,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5357142857142857,
+    "prompt_template_counterfactual": 0.5517241379310345,
+    "wikipedia_counterfactual": 0.5159574468085106
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5344652901512769,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 17,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5119047619047619,
+    "prompt_template_counterfactual": 0.4896551724137931,
+    "wikipedia_counterfactual": 0.5106382978723404
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5040660773969651,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 18,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.4827586206896552,
+    "wikipedia_counterfactual": 0.5106382978723404
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.49978309983812547,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 19,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.49404761904761907,
+    "prompt_template_counterfactual": 0.4827586206896552,
+    "wikipedia_counterfactual": 0.5106382978723404
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.4958148458698715,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 20,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.49404761904761907,
+    "prompt_template_counterfactual": 0.4827586206896552,
+    "wikipedia_counterfactual": 0.5106382978723404
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.4958148458698715,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 21,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.49404761904761907,
+    "prompt_template_counterfactual": 0.4896551724137931,
+    "wikipedia_counterfactual": 0.5106382978723404
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.4981136964445842,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 22,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.4880952380952381,
+    "prompt_template_counterfactual": 0.4827586206896552,
+    "wikipedia_counterfactual": 0.5106382978723404
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.49383071888574454,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 23,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.49404761904761907,
+    "prompt_template_counterfactual": 0.4896551724137931,
+    "wikipedia_counterfactual": 0.5159574468085106
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.4998867460899743,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 24,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5159574468085106
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5064685742235265,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 25,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5082416238689166,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 26,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5159574468085106
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5064685742235265,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 27,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.526595744680851
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5119988004984336,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 28,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5082416238689166,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 29,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5102257508530436,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 30,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5102257508530436,
+   "unintervened": 0.5102257508530436
+  },
+  {
+   "layer": 31,
+   "iia_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "unint_by_kind": {
+    "attribute_counterfactual": 0.5059523809523809,
+    "prompt_template_counterfactual": 0.503448275862069,
+    "wikipedia_counterfactual": 0.5212765957446809
+   },
+   "iia": 0.5102257508530436,
+   "unintervened": 0.5102257508530436
+  }
+ ]
+}
