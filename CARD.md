@@ -8,6 +8,43 @@ Promotion to the ten-lens Design Protocol happens only when field 4 names a load
 
 ---
 
+## C-014 · How often is the ALIAS verdict the right LEVEL, under the rule that actually ships?
+
+**Status:** open
+**Opened:** 2026-12-07
+
+**1. WHERE WE ARE.**
+`editscreen` 0.2.0a5 is on PyPI and reports, on RippleEdits, that the flag is right and the level is not: alias precision **100%** on all three subsets against **"level is right" 20.3% [6.2, 36.2]**, measured on twelve blind items. **That 20.3% was measured under 0.2.0a4's recovery and is not a5's number.** All seven of its failures are addressed by a5 — four were a trailing clause it now trims, and of the three wrong-form items it picks the right form on one (`St Illtyd's Motte`, where a4 took `St Illtyd Castle Mound`) and declines to pick on two, dropping those entries rather than mis-levelling them. So the shipped rule's level rate is **unmeasured**, and the package, its README and the site all carry a4's figure flagged as a floor.
+
+**2. WHAT WE ARE DOING.**
+Draw 36 prompts that 0.2.0a5 calls `ALIAS` — 12 from each subset, excluding every item any previous human pass has answered — label them blind twice with the existing five letters, and report, per subset, the share where the human's letter is `a` (level right) beside the share where it is `a` or `s` (flag right).
+
+**3. WHY.**
+We do not know whether the `STRICT`/`ALIAS` split is usable on RippleEdits under the rule we ship. a4's 20.3% says it was not, and every cause behind that number has since been changed, so the figure cannot be carried forward and cannot be quoted. After this, either the split has a precision anyone can cite or it has a measured reason not to — and the README stops citing a superseded rule's number either way.
+
+**4. WHAT IS AFFECTED.** *(written before the work)*
+`editscreen`'s README, in two places: the `ALIAS` level paragraph and the "quote the flag and not the split" guidance added in a6. `open-concept-lab/web/src/data/packages.ts`, whose limits entry states the 20.3% and says it has not been re-measured. [T-019], which holds the recovery-rule question this sits under. **[F-20] is not at stake** — it says the split is rule-dependent and the union is not, and a precision figure for one rule neither confirms nor breaks that. **No published rate moves either way**: this measures how often a verdict's level is right, not how many there are.
+
+**5. CONCLUSION IF WE DO IT.** *(branches and thresholds, fixed in advance)*
+- **If level-is-right is at or above 70% and the interval's lower bound clears 50%:** the split is quotable for the first time on a corpus that does not hand over a subject. The README reports the rate instead of the warning, and `rate_strict` stops needing the "looser lower bound" caveat on RippleEdits.
+- **If the point estimate lands between 40% and 70%, or the interval is too wide to separate those:** the split stays unquotable, but on a5's own number rather than a4's. The README keeps the warning and replaces the figure, and 36 items is recorded as too few for this question.
+- **If it is still at or below 40%:** the recovery string was never the cause, the level is a property of the matcher's derived-variant rule rather than of which name was recovered, and that rule is where the next card looks. This is the branch that would make a5's whole recovery effort irrelevant to the level, and it has to be able to come out.
+
+**Prediction, committed before any item is drawn or labelled.** Level-is-right comes out **at or above 60%**, a tripling of a4's 20.3%, because every mechanism behind that figure was a recovery-string fault and all of them are addressed. I expect **flag-is-right to stay at or near 100%**, as it has in every alias draw so far. I expect the **residual failures to be the two matcher-side modes already on the known list** — a surname suppressed after a middle initial, and a title surviving as a derived variant — and **not** recovery faults. If the residual failures are recovery faults after all, the prediction is wrong in substance even if the rate clears 60%.
+
+**6. CONSEQUENCE OF NOT DOING IT.**
+The package goes on shipping a caveat computed under a rule it no longer runs, on PyPI and on the site, indefinitely. A reader who splits their evaluation on `STRICT` versus `ALIAS` is told the split is wrong four times in five by a measurement that no longer describes the code, and we cannot tell them whether the real number is better or worse.
+
+**Controls, and what could make this wrong.**
+- **A fresh draw, because the fix may not be scored on the sample that produced it.** `labels.ripple-alias2.human.txt` is where the trailing-clause and wrong-form causes were found, so re-scoring a5 there would be marking its own homework. `sample_human.py`'s exclude list is the mechanism and it already works this way.
+- **Stratified by subset and reported per subset, never pooled.** Recovery coverage differs by five points across them and `random` is the subset that paid for a5's restriction.
+- **Both passes, and the model pass sealed before the human one.** A second labeller who has seen the first is not a second labeller.
+- **The alias list must be on screen.** The first alias draw measured a labeller working half-blind because `label.py` was not printing the `also:` line; that is fixed, and this draw is worthless if it regresses. Check one item by eye before labelling the rest.
+- **36 may not be enough, and the card says so in advance.** Twelve items gave a 30-point interval. If 36 gives one that straddles two branch thresholds, that is branch 2 and the honest answer is that the draw was underpowered — not a choice between branches made on a point estimate.
+- **Cost.** No model, no gradients, no network. One draw, two labelling passes, one scorer run.
+
+---
+
 ## C-013 · Is longest-wins the defect the clause fix uncovered, and does replacing it make the split quotable?
 
 **Status:** closed
