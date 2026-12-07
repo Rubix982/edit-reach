@@ -10,8 +10,18 @@ Promotion to the ten-lens Design Protocol happens only when field 4 names a load
 
 ## C-014 · How often is the ALIAS verdict the right LEVEL, under the rule that actually ships?
 
-**Status:** open
+**Status:** closed
 **Opened:** 2026-12-07
+**Closed:** 2026-12-07 — **branch 1.** On 36 fresh `ALIAS` prompts drawn from what 0.2.0a5 itself flags, labelled independently twice, **the level is right 92.6% [84.9, 100.0]** on the human pass and 93.4% [85.6, 100.0] on the sealed model pass, with the flag right **95.3% [88.7, 100.0]** and 96.1%. Both thresholds clear: the point estimate is above 70% and the interval's lower bound is above 50%. **The `STRICT`/`ALIAS` split is quotable on RippleEdits for the first time.**
+
+**Agreement is 32 of 36 (88.9%), and every precision figure above is quoted with it.** The four disagreements run in **both directions**, so the two passes producing the same distribution — 33 `a` each — is a coincidence that conceals them. Two are the description boundary: `"the father of Jesus"` and `"Cassius Agrippa"`, read as a variant by one labeller and as a description by the other. Two are corrupted name forms the benchmark supplies as aliases — `"Jmmanuel"` for Jesus Christ and `"Bill Şenkli"` for Bill Shankly — read as a variant by one and as nothing by the other.
+
+**Per subset, never pooled** (human pass, n=12 each): `recent` 91.7%, `random` 100.0%, `popular` 83.3%. The headline is the reweighted figure; the subset numbers rest on twelve items apiece and are not quotable alone.
+
+**The prediction held on the rate and FAILED on the mechanism, and the card said in advance that this counts as failing.** It predicted at or above 60% — the rate is 92.6%. It also predicted the residual failures would be the two matcher-side modes already on the known list, a surname suppressed after a middle initial and a title surviving as a derived variant, and **explicitly not recovery faults**. Neither mode appears. The one level failure in the human pass is item 001, and it **is** a recovery fault: the real subject is `Victoria`, the probe says `Victoria`, and the screen read that against its recovered `Victoria of the United Kingdom`, so a full-name match scored as partial. The other two misses are flag failures on benchmark-supplied aliases. So the rate is right for a reason the prediction did not contain.
+
+**What this does not establish.** 20.3% and 92.6% are **not a paired comparison**: different draws, different rules, different items. The jump is consistent with a5 having removed the recovery faults behind the earlier figure and is not a measurement of that fix. The upper bound touches 100% in every interval here, so these are bounded below and not above by this draw.
+
 
 **1. WHERE WE ARE.**
 `editscreen` 0.2.0a5 is on PyPI and reports, on RippleEdits, that the flag is right and the level is not: alias precision **100%** on all three subsets against **"level is right" 20.3% [6.2, 36.2]**, measured on twelve blind items. **That 20.3% was measured under 0.2.0a4's recovery and is not a5's number.** All seven of its failures are addressed by a5 — four were a trailing clause it now trims, and of the three wrong-form items it picks the right form on one (`St Illtyd's Motte`, where a4 took `St Illtyd Castle Mound`) and declines to pick on two, dropping those entries rather than mis-levelling them. So the shipped rule's level rate is **unmeasured**, and the package, its README and the site all carry a4's figure flagged as a floor.
