@@ -113,7 +113,7 @@ So this is parked for two reasons that should be separated. **One:** the observa
 
 ### T-009 · The serving GPU accounts for 1.4% of the observed drift. What accounts for the rest?
 
-**Status:** open — narrowed
+**Status:** dropped
 **Parent:** T-008
 **Opened:** 2026-11-01
 **Question:** [E-006] established that NDIF readings partition cleanly by serving GPU, and priced it: floor median spread **3.110e-06** across devices, 0.000e+00 within one. But four values of that same quantity have been observed over two days — 0.08087725 ([E-001], 10-31), 0.08094215 ([E-005] first reading), 0.08109000 (GPU 0), 0.08109313 (GPU 2) — an observed range of **2.16e-04**, some sixty times the device spread. Batch composition was tested and contributes **zero**. Where the dot product runs contributes 5.06e-06 at the median (though **2.98e-03 per item**, which is its own finding). The remaining ~2e-04 separates October 31 from November 1 and is unattributed.
@@ -129,6 +129,12 @@ So this is parked for two reasons that should be separated. **One:** the observa
 So there is **no time component**. The quantity is not drifting; it is discrete, and routing picks which value you see. [E-006]'s 3.11e-06 "device spread" was the distance between the two replicas its 16 connections happened to reach, and the "unattributed" residue was the replicas it did not reach.
 
 **What is still open:** how many replicas exist. Two of the four values were recorded before the device was being captured and cannot be attributed now. **What would reopen the original question:** a device-matched pair of readings that differs. One such observation restores a time component. The daily reading continues for that reason and no longer for the original one.
+
+**Dropped 2026-12-07, and the sentence above had stopped being true.** *"The daily reading continues"* describes an intention from 3 November that was not carried out: no floor reading has been recorded since, and there is no artifact for one. Saying so is the point of this entry — a thread that quietly stops being worked is worse than one that is closed, because it keeps claiming an ongoing measurement nobody is taking.
+
+**Nothing rests on it.** The spread is 2.2e-04, below every tolerance this project uses, and the anchor gate — the one quantity known analytically — is immune by construction. The original question also mostly dissolved under [E-012]: the quantity is discrete rather than drifting, and routing picks which of four exact values you see.
+
+**What would reopen it, unchanged:** a device-matched pair of readings that differs. One such observation restores a time component. **And it becomes blocking the moment any claim needs reproducibility tighter than 2.2e-04**, which no claim here does.
 
 
 ### T-010 · How loose is the Cauchy–Schwarz bound on the coefficient, in each regime?
@@ -342,7 +348,7 @@ What this thread now has that it did not: **the denominators**. MIB's balance st
 
 ### T-019 · Which recovery rule should `editscreen` publish, now that two of them disagree by eighteen points?
 
-**Status:** open
+**Status:** answered
 **Parent:** [C-012]
 **Opened:** 2026-11-24
 **Question:** [C-012] showed the released longest-candidate-over-all-six-types rule and the restricted R1 rule give strict rates eighteen points apart on `random`, and that where their picks differ and Wikidata can adjudicate, R1 is right six times to one over 33 cases with 24 ties. That is not enough to switch on. Switching would also move the documented 80.3% coverage figure and publish a canonical-pick rule whose precision has never been measured, because the 180-item labelled set was drawn stratified by the released rule's verdicts and cannot be reweighted to score another. The work is a draw, not an edit: sample stratified by R1's verdicts, label blind, score, and compare precision and coverage against the released rule's. Until then the honest report is both numbers with the disagreement named, which is what §5.8 now does. A second question rides along: is there a third rule — prefer the candidate that appears in the most prompts, rather than the longest — that beats both, and would the same draw score it?
@@ -359,6 +365,14 @@ Seven of the twelve are `ALIAS` where the human read `s`. In every one the probe
 **This thread asks which of two candidate rules to publish. Neither of them fixes either cause**, because both are about WHICH candidate is picked and these are about the FORM of the string once picked. So the choice between released and restricted can be made on its own evidence, and this is a third thing to fix whichever wins. Worth saying in the same breath: the trailing-clause half was already on the recorded-unfixed list from 0.2.0a4; the wrong-form half was not, and is new here.
 
 **Why this still does not close the thread.** The head-to-head measures the contested 11% of prompts, so it says the released rule is the worse of the two where they can be told apart — not what the corpus rates are under a better one. The published rates stay under the released rule for that reason, with the disagreement stated. The third-rule question — prefer the candidate appearing in the most prompts — is untouched.
+
+**Answered 2026-12-07. The rule to publish is the restricted-and-trimmed one, and it is published.** [C-013] put the two head to head on 39 contested prompts labelled twice with 36 of 39 agreement: the restricted pick is right **89.6%** against longest-wins' **1.9%**, **+87.7 points [68.6, 99.9]**. `editscreen` **0.2.0a5** ships it as `RECOVERY_VERSION` 0.4.0 and is on PyPI. The paragraph above said the published rates stay under the released rule "for that reason"; that reason was spent when the head-to-head came back with an interval excluding zero, and the rates moved with the release.
+
+**What the thread asked for and did not have until now: what the rates are under the better rule rather than on the contested slice.** [C-014] measured it on a fresh draw from what the shipped rule itself flags — **the `ALIAS` level is right 92.6% [84.9, 100.0]**, flag right 95.3%, 36 items labelled twice with 32 of 36 agreement. So the split is quotable, which is the thing this thread existed to decide.
+
+**The rider is dropped, not carried forward, and here is the reason rather than silence.** The thread also asked whether a third rule — prefer the candidate appearing in the most prompts — beats both. It is untested and stays untested. Nothing now depends on it: the shipped rule has a measured precision on both the contested slice and its own flagged population, and the question it was meant to settle is settled. It is recorded here so that a later reader finds it declined rather than forgotten. **What would make it worth asking again:** a measured failure of the shipped pick that frequency would plausibly fix — the kind item 001 of the C-014 draw is, where the recovered string is longer than the entity's own label.
+
+**Answer:** the restricted-and-trimmed rule, shipped in 0.2.0a5, with the level measured at 92.6% [84.9, 100.0] by [C-014].
 
 ### T-020 · Is the aggregate IIA stable across batch sizes, when individual verdicts are not?
 
