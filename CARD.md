@@ -179,8 +179,14 @@ The adapter ships and produces three numbers nobody may quote, which makes it de
 
 ## C-009 · Is the site where these edits go in a site where the attribute actually lives?
 
-**Status:** open
+**Status:** closed
 **Opened:** 2026-11-15
+**Closed:** 2026-12-07 — **branch 2 on the threshold, with branch 2's stated mechanism declined.** Layer 5 scores **52.3** against the best layer's **61.4**, a gap of **+9.1 points** against a threshold of 5 fixed in advance, paired within counterfactual kind, bootstrap interval **[+2.9, +12.9]**. Layer 5's interval [48.2, 57.7] and the best layer's [60.6, 62.5] are disjoint, so the comparison resolves and the overlap route to branch 3's substance did not fire. Branch 2 reads *"edits go in upstream of where the attribute becomes swappable"*, and **the attribute does not become swappable anywhere in the 32 layers**: at the layer that scores highest, swapping the entire residual stream from a different city beats not swapping it at all by **1.8 examples out of 285**, and per cell by zero, one and two examples, against a worst layer that loses twenty-six points. So the profile measures how much damage the intervention does, not where the attribute is held, and this card closes on where layer 5 sits rather than on why the later layers are higher. `results/C-009-sweep-summary.md`.
+
+**The reproduction control [T-018] made a stopping condition passed, like for like.** Mean across three counterfactual kinds and 32 layers **55.3**, best layer **61.4**, against MIB Table 3g's Full Vector Continent **53 (62)**: +2.3 and −0.6, on n=285 against their 10,000.
+
+**A sentence written from the first cell was wrong and is corrected rather than dropped.** The one-cell write-up said *"no layer's intervention beats not intervening"*. True of `prompt_template`, false of the other two, where five pooled layers beat inaction by +0.3 to +0.6 points. The corrected claim is the two-example ceiling above. It was caught by running the other two cells, which is the work this close is built on and was not done when that sentence was written.
+
 **Parked:** 2026-11-22 — written in full, never run. The effort was wound up while the card was still open, so it is parked rather than closed: nothing about it has been decided and nothing needs re-deciding to resume. The three branches and the 5-point threshold below were fixed before any RAVEL number on this setup was looked at, and they still are.
 
 **Blocked: 2026-11-24 — the cost line is wrong, and field 2 names code that has moved.** Checked before resuming, not discovered part-way in.
