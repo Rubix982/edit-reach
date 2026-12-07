@@ -41,7 +41,7 @@ The package goes on shipping a caveat computed under a rule it no longer runs, o
 - **Both passes, and the model pass sealed before the human one.** A second labeller who has seen the first is not a second labeller.
 - **The alias list must be on screen.** The first alias draw measured a labeller working half-blind because `label.py` was not printing the `also:` line; that is fixed, and this draw is worthless if it regresses. Check one item by eye before labelling the rest.
 - **36 may not be enough, and the card says so in advance.** Twelve items gave a 30-point interval. If 36 gives one that straddles two branch thresholds, that is branch 2 and the honest answer is that the draw was underpowered — not a choice between branches made on a point estimate.
-- **Cost.** No model, no gradients, no network. One draw, two labelling passes, one scorer run.
+- **Cost.** No model and no gradients. **One Wikidata resolve, which this line first denied.** It read "no network", and that is wrong: putting the alias list on screen is a control of this card, the cache covered 4 of the 34 subjects drawn, and an offline draw produced 31 items reading `subject: (no English label)` with no alias line at all — the half-blind condition that cost the first alias draw its meaning. Corrected here, before any label was written. 30 QIDs fetched. One draw, two labelling passes, one scorer run.
 
 ---
 
