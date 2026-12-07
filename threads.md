@@ -181,10 +181,16 @@ So "nobody certifies weight perturbations" would have been false and is not clai
 
 ### T-013 · Does the direction a rank-one edit writes along carry the attribute?
 
-**Status:** open
+**Status:** dropped
 **Parent:** C-009
 **Opened:** 2026-11-15
 **Question:** MIB's causal-variable track scores *featurizers* — a map from a hidden vector to the features a variable lives in — by interchange intervention accuracy, and DAS leads on RAVEL. A ROME edit already defines a one-dimensional featurizer for free: the key direction it writes along. Submitted to the MIB leaderboard on RAVEL (Llama-3.1-8B), it asks whether the direction an edit uses is a direction the attribute lives in, scored against DAS on a private test set. Worth opening only if C-009 closes on branch 1 (the site carries the attribute) or branch 3 (the untrained baseline cannot tell layers apart); on branch 2 the edit site is upstream of the attribute and a direction read there has nothing to align to.
+
+**Dropped 2026-12-07, on the gate as written.** [C-009] closed on branch 2, and the condition above says branch 2 means this does not open. Honouring a gate is the only thing that makes writing one worth doing, so it is honoured here rather than reasoned around.
+
+**Recorded because the gate fired on a premise the run did not supply, and a later reader should not mistake this for a measured verdict.** The gate's reason is *"on branch 2 the edit site is upstream of the attribute"*. [C-009] did not establish that. What it measured is that **the Full Vector baseline cannot locate the attribute at any layer** — at the layer that scores highest, swapping the whole residual stream from a different city beats not swapping it at all by 1.8 examples of 285. "The edit site is upstream of the attribute" and "this baseline cannot find the attribute anywhere" are different claims, and only the second was measured. This thread is also about **DAS**, which is trained and is the strong method on Table 3g, not the weak one C-009 ran.
+
+So this is dropped **by the rule, not by the evidence**, and the distinction is the whole reason the paragraph exists. What would reopen it: a measurement that actually locates the attribute's layer on this model — DAS, or any method that beats inaction — since that is the thing the gate was reaching for and never got.
 
 ### T-014 · Has anyone already done what §5.5 and §3 claim is unclaimed?
 
