@@ -117,3 +117,55 @@ The gap exceeds the card's 5-point threshold on the point estimate **and** on th
 # Language · not run
 
 All three Language cells exited non-zero on 2026-12-08 at roughly 01:13 with `httpx.WriteTimeout` from NDIF. `prompt_template` had completed **layers 0–8** before the first timeout and the file holds them; the other two produced nothing. NDIF was still unreachable at the time of writing (`https://ndif.dev/` times out; the same machine reaches other hosts). The runs are resumable, so re-running the three cells when NDIF returns costs layers 9–31 on the first and all 32 on the other two. **Table 3g's target for this row is 47 (57) and it stands unmeasured.**
+
+---
+
+# Language · the third row, run 2026-12-08, and what the three rows say together
+
+*Same code, same configuration, `--target Language`. n after MIB's two filters: 133 / 145 / 185, total **463**. `results/C-009-sweep-Language-{prompt_template,attribute,wikipedia}.json`, pooled in `results/C-009-sweep-Language-combined.json`.*
+
+## It reproduces, and that makes Country the odd row rather than Continent
+
+| row | Table 3g, Full Vector | this reimplementation | difference |
+| --- | ---: | ---: | ---: |
+| Continent | 53.0 (62.0) | 55.3 (61.4) | +2.3 / −0.6 |
+| **Language** | **47.0 (57.0)** | **50.8 (56.9)** | **+3.8 / −0.1** |
+| Country | 47.0 (53.0) | 53.6 (64.2) | **+6.6 / +11.2** |
+
+Two of the three rows land within four points on the mean and within a point on the best layer. Country misses the best-layer column by **+11.2**, which is more than the other two combined and more than twice the 5-point threshold [C-009]'s branches turn on.
+
+So the sentence to carry forward is narrower than *"the implementation reproduces Table 3g"* and much narrower than *"it does not"*: **it reproduces two of Table 3g's three rows and overshoots the third.** The amendment written on 2026-12-08 against the Country row stands as a record of what one row showed; this is the row that tells you which way to read it.
+
+## Continent's withdrawn sentence holds here, which puts the exception in one place
+
+Each cell's unintervened accuracy: **54.14 / 59.31 / 57.30**, mean **56.91**.
+
+| layers | IIA (mean of three kinds) | against doing nothing |
+| --- | ---: | ---: |
+| L0 | 24.59 | −32.3 |
+| L1–L15 | 44.90 – 47.62 | −9.3 to −12.1 |
+| L16 | 51.84 | −5.1 |
+| L17–L23 | 56.17 – 56.84 | −0.1 to −0.7 |
+| **L24–L31** | **56.91** | **+0.0** |
+
+**No layer beats not intervening.** From L24 on the intervened accuracy equals the unintervened accuracy **to the decimal, in all three counterfactual kinds** — the patch has stopped changing any verdict at all. The worst layer loses 32.3 points.
+
+That is the Continent shape, more cleanly than Continent showed it. The sentence withdrawn against Country — *"the profile measures how much damage the intervention does, not where the attribute is held"* — is **true of Continent and true of Language, and false only of Country**, where all three kinds peak together at layer 14 by 18 to 26 examples.
+
+**Which leaves one hypothesis worth naming and not testing here.** Country is the only row with a peak and the only row that overshoots its published number, and those two facts are the same shape: the elevated L1–L15 band that produces the peak is also what lifts Country's mean and best-layer figures above Table 3g's. If that band is an artifact of this implementation rather than a property of the attribute, it would account for both anomalies at once. Nothing in these nine cells distinguishes that from Country genuinely behaving differently, and no amount of re-running this code would — the check that separates them is running MIB's own implementation on the Country row, which is the thing this project could not do and the reason [T-018] exists.
+
+## The branch test on this row
+
+| | IIA | interval |
+| --- | ---: | --- |
+| best layer (L24) | 56.91 | [54.1, 59.3] |
+| layer 5, the edit site | 46.96 | [44.1, 51.9] |
+| **gap, paired within kind** | **+10.0** | **[+2.3, +15.2]** |
+
+Branch 2 on the point estimate, as on both other rows. The interval straddles the 5-point threshold, as Continent's did and Country's did not. [C-009] is closed and this is recorded, not acted on.
+
+## Limits specific to this row
+
+- **n = 463** against Table 3g's 10,000.
+- **`wikipedia` keeps 300 of 300 on the source arm**, the same ported quirk as on the other two rows, kept deliberately for comparability.
+- **The transport failed five times across two sittings** — `httpx.WriteTimeout` and one `_ssl.c:1063: handshake operation timed out` — and each cell was resumed from its last completed layer. So `attribute`'s layers 0–18 and 19–31, and `wikipedia`'s 0–8 and 9–31, were scored in separate sessions with the device unpinned across them, exactly as the first Continent cell was. `api.ndif.us` answered throughout; this was not an outage, and an earlier diagnosis that said otherwise was wrong because it probed a host the client does not use.

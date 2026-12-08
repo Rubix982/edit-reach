@@ -331,7 +331,7 @@ This repository has two checkouts on this machine, exactly the hazard `ai/CLAUDE
 
 ### T-018 · Does our own Full Vector implementation reproduce MIB's published number for it?
 
-**Status:** open (re-opened 2026-12-08; the 2026-12-07 answer held on one of three rows)
+**Status:** answered (2026-12-08, all three rows; two reproduce and one does not)
 **Parent:** [C-009]
 **Opened:** 2026-11-24
 **Question:** C-009's model path was decided on 2026-11-24: the Full Vector interchange intervention is reimplemented with nnsight against the NDIF-served Llama-3.1-8B, because MIB's code has moved to `atticusg/CausalAbstraction` and that repository documents no supported remote path. The cost is that the number stops being externally scored — their data, their splits, their metric, our code. This thread holds the one check that buys most of it back. Run the implementation against whatever MIB's paper reports for Full Vector on this model **before** any layer-5 reading is taken, and compare. Two things have to be read first, both out of the source rather than the README: which hidden vector their Full Vector swaps and at which layer index, and what Table 3g actually reports for that baseline. A match means the layer-5 comparison inherits the benchmark's credibility; a mismatch closes C-009 on the mismatch, because an implementation that cannot reproduce a published baseline cannot be trusted to rank layers against each other.
@@ -350,6 +350,20 @@ What this thread now has that it did not: **the denominators**. MIB's balance st
 **One substantive thing the Country row shows, separate from the reproduction question.** All three counterfactual kinds peak at **layer 14** independently, beating the unintervened arm by **26, 18 and 22 examples**. [C-009]'s Continent write-up says Full Vector's ceiling is *"inaction plus two examples"* and that its profile maps damage rather than the attribute. Both sentences are true of Continent and false of Country, and they were written as if they were about the method.
 
 **Language is still unmeasured.** All three cells failed on 2026-12-08 at ~01:13 with `httpx.WriteTimeout` from NDIF, which was still unreachable when this was written; `prompt_template` holds layers 0–8. The runs resume, so the cost is layers 9–31 on one cell and 32 layers on two. Table 3g's target is 47 (57).
+
+**Answer completed 2026-12-08 — Language reproduces, so the thread closes on two of three.** Language reads **50.8 mean / 56.9 best** against Table 3g's **47 (57)**: **+3.8 and −0.1**. The three rows together:
+
+| row | Table 3g | ours | difference |
+| --- | ---: | ---: | ---: |
+| Continent | 53 (62) | 55.3 (61.4) | +2.3 / −0.6 |
+| Language | 47 (57) | 50.8 (56.9) | +3.8 / −0.1 |
+| Country | 47 (53) | 53.6 (64.2) | +6.6 / **+11.2** |
+
+So the answer this thread asked for is **two of three**, not yes and not no. The re-opening of the same morning was right to fire on Country and wrong to read it as the implementation failing generally — one row was in hand at the time and it was the anomalous one. **The stopping condition is cleared for Continent and Language and is not cleared for Country**, and [C-009]'s close rests on the Continent row, which is one of the two that reproduce.
+
+**The two Country anomalies are one shape, and this project cannot separate them from a real effect.** Country is the only row with a layer peak (all three counterfactual kinds at L14, by 18–26 examples) and the only row that overshoots its published number. The elevated L1–L15 band that makes the peak is also what lifts its mean and best-layer figures. Either that band is an artifact of this nnsight implementation — which would explain both at once — or Country genuinely behaves differently from the other two attributes. Distinguishing them needs MIB's own code on the Country row, which is the thing that was unavailable and the reason this thread exists. Recorded as the open residue rather than resolved. `results/C-009-sweep-summary.md`.
+
+**Correction to the note above:** the 2026-12-08 failures were **not** an NDIF outage. The probe that reported one tested `ndif.dev`, which is not the host nnsight uses; its default is `https://api.ndif.us` and that host answered throughout. The real fault is a flaky upload path — five transport timeouts across two sittings, against cells that otherwise ran 42 and 50 minutes clean — and the sweep's resumability absorbed all five.
 
 
 ### T-019 · Which recovery rule should `editscreen` publish, now that two of them disagree by eighteen points?
